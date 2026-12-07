@@ -55,4 +55,4 @@ Never use synthetic outputs as CWRU results.
 | `debugging_metrics.csv`, `label_debugging.png` | Label corruption experiment |
 | `source.txt` | Data provenance |
 
-The report preserves original figures whose exact run configuration is not verified. The script does not reproduce the original ROC or waveform comparison and does not implement classical influence functions. Replace or supplement original figures with actual generated results after running. No real-data execution is claimed for this package.
+The report preserves original figures whose exact run configuration is not verified. The script does not reproduce the original ROC or waveform comparison and does not implement classical influence functions. 
