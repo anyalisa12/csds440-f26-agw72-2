@@ -1,0 +1,130 @@
+ Understanding Black-box Predictions via Influence Functions
+Pang Wei Koh 1 Percy Liang 1
+A. Deriving the influence function Iup,params
+For completeness, we provide a standard derivation of the
+influence function Iup,params in the context of loss minimization (M-estimation). This derivation is based on asymptotic arguments and is not fully rigorous; see van der Vaart
+(1998) and other statistics textbooks for a more thorough
+treatment.
+Recall that ˆθ minimizes the empirical risk:
+R(θ)
+def =
+1
+n
+Xn
+i=1
+L(zi
+, θ). (1)
+We further assume that R is twice-differentiable and
+strictly convex in θ, i.e.,
+Hθˆ
+def = ∇2R(
+ˆθ) = 1
+n
+Xn
+i=1
+∇2
+θL(zi
+,
+ˆθ) (2)
+exists and is positive definite. This guarantees the existence
+of H
+−1
+θˆ
+, which we will use in the subsequent derivation.
+The perturbed parameters ˆθ,z can be written as
+ˆθ,z = arg min
+θ∈Θ
+{R(θ) + L(z, θ)} . (3)
+Define the parameter change ∆ = ˆθ,z − ˆθ, and note that,
+as ˆθ doesn’t depend on , the quantity we seek to compute
+can be written in terms of it:
+d
+ˆθ,z
+d =
+d∆
+d . (4)
+Since ˆθ,z is a minimizer of (3), let us examine its firstorder optimality conditions:
+0 = ∇R(
+ˆθ,z) + ∇L(z, ˆθ,z). (5)
+1
+Stanford University, Stanford, CA. Correspondence to:
+Pang Wei Koh <pangwei@cs.stanford.edu>, Percy Liang <pliang@cs.stanford.edu>.
+Proceedings of the 34 th International Conference on Machine
+Learning, Sydney, Australia, PMLR 70, 2017. Copyright 2017
+by the author(s).
+Next, since ˆθ,z → ˆθ as  → 0, we perform a Taylor expansion of the right-hand side:
+0 ≈
+h
+∇R(
+ˆθ) + ∇L(z, ˆθ)
+i
++ (6)
+h
+∇2R(
+ˆθ) + ∇2L(z, ˆθ)
+i
+∆,
+where we have dropped o(k∆k) terms.
+Solving for ∆, we get:
+∆ ≈ − h
+∇2R(
+ˆθ) + ∇2L(z, ˆθ)
+i−1
+(7)
+h
+∇R(
+ˆθ) + ∇L(z, ˆθ)
+i
+.
+Since ˆθ minimzes R, we have ∇R(
+ˆθ) = 0. Keeping only
+O() terms, we have
+∆ ≈ − ∇2R(
+ˆθ)
+−1∇L(z, ˆθ). (8)
+Combining with (2) and (4), we conclude that:
+d
+ˆθ,z
+d
+
+
+
+=0
+= −H
+−1
+θˆ ∇L(z, ˆθ) (9)
+def = Iup,params(z). (10)
+B. Influence at non-convergence
+Consider a training point z. When the model parameters
+˜θ are close to but not at a local minimum, Iup,params(z) is
+approximately equal to a constant (which does not depend
+on z) plus the change in parameters after upweighting z and
+then taking a single Newton step from ˜θ. The high-level
+idea is that even though the gradient of the empirical risk at
+˜θ is not 0, the Newton step from ˜θ can be decomposed into
+a component following the existing gradient (which does
+not depend on the choice of z) and a second component
+responding to the upweighted z (which Iup,params(z)tracks).
+Let g
+def =
+1
+n
+Pn
+i=1 ∇θL(zi
+,
+˜θ) be the gradient of the empirical risk at ˜θ; since ˜θ is not a local minimum, g 6= 0.
+After upweighting z by , the gradient at ˜θ goes from
+g 7→ g + ∇θL(z, ˜θ), and the empirical Hessian goes from
+Hθ˜ 7→ Hθ˜ + ∇2
+θL(z, ˜θ). A Newton step from ˜θ therefore
+changes the parameters by:
+N,z
+def = −
+h
+Hθ˜ + ∇2
+θL(z, ˜θ)
+i−1 h
+g + ∇θL(z, ˜θ)
+i
+.
+(11)
