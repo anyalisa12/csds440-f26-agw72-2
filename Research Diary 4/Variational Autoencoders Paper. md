@@ -1,0 +1,55 @@
+Research Article
+A Denoising Autoencoder-Based Bearing Fault Diagnosis
+System for Time-Domain Vibration Signals
+Yi Gu , Jiawei Cao, Xin Song, and Jian Yao
+School of Artificial Intelligence and Computer Science, Jiangnan University, Wuxi, Jiangsu 214122, China
+Correspondence should be addressed to Yi Gu; 8202101437@jiangnan.edu.cn
+Received 6 April 2021; Revised 27 April 2021; Accepted 4 May 2021; Published 15 May 2021
+Academic Editor: Shan Zhong
+Copyright © 2021 Yi Gu et al. This is an open access article distributed under the Creative Commons Attribution License, which
+permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.
+The condition monitoring of rotating machinery is always a focus of intelligent fault diagnosis. In view of the traditional methods’
+excessive dependence on prior knowledge to manually extract features, their limited capacity to learn complex nonlinear relations
+in fault signals and the mixing of the collected signals with environmental noise in the course of the work of rotating machines, this
+article proposes a novel approach for detecting the bearing fault, which is based on deep learning. To effectively detect, locate, and
+identify faults in rolling bearings, a stacked noise reduction autoencoder is utilized for abstracting characteristic from the original
+vibration of signals, and then, the characteristic is provided as input for backpropagation (BP) network classifier. The results output
+by this classifier represent different fault categories. Experimental results obtained on rolling bearing datasets show that this method
+can be used to effectively diagnose bearing faults based on original time-domain signals.
+1. Introduction
+Rolling bearings are the modules that have frequent usage in
+mechanical equipment and are also among the most vulnerable components. When a fault occurs, it often results in
+enormous losses; consequently, bearing fault diagnosis technology is receiving increasing attention. Statistics show that
+around 30% of machinery failures arise from bearings [1,
+2]. To comprehensively detect the health status of rotating
+machinery, a condition monitoring system is used for data
+collection. After a long period of operation, such a machine
+will have generated a large amount of real-time data. We
+can obtain the features that are extracted from the monitored
+data through constructing feature engineering. These data
+can be used to establish a classifier that different bearing
+faults can be identified [3, 4]. Therefore, detecting bearing
+faults is essentially the task of classification [5–7], and the
+health status of bearings can be identified through such artificial intelligence techniques as deep learning models [8–10],
+support vector machines (SVMs) [11], neural networks
+(NNs) [12, 13], extreme learning machines (ELMs) [14],
+and autoencoders (AEs) [15–17]. In particular, in recent
+years, deep learning technology has been widely used in this
+field and achieved good results [18, 19].
+Most of the common methods used to detect bearing
+faults at present are supervised algorithms where labor label
+cost is pretty high. Because of the powerful function of hidden layers [20–22], the algorithm for training the classifier
+that detects bearing faults is NNs commonly. However,
+high-performance neural network classifiers also rely on
+numerous good-quality labeled data. But overfitting of NNs
+may occur when the samples used for training is noisy, or
+the amount is not enough, or the test distribution cannot be
+covered. Thus, the ability of NNs to generalize becomes poor
+particularly for complicated classification problems. Diagnosing bearing faults is challenging because the subject to
+be solved is a sophisticated mechanical instrument [23, 24].
+Hence, lots of approaches have been put forward to figure
+this issue out, like senior techniques of processing the signals
+that are used for analyzing the vibration of signal to enable
+the extraction of helpful bearing fault features. But these
+advanced techniques require practitioners to have a deep
+knowledge reserve of vibration signal and the whole mechanical systems. Moreo
